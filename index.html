@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a2e">
 <title>Для тебя 💖</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -10,11 +11,14 @@
   body {
     min-height: 100vh;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background-color: #1a1a2e;
     font-family: 'Georgia', serif;
     overflow-x: hidden;
     position: relative;
     display: flex;
     flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   /* ================= СТРАНИЦА 1: ОТКРЫТКА ================= */
@@ -34,7 +38,7 @@
     opacity: 0;
     transform: scale(0.9);
     pointer-events: none;
-    position: absolute; /* Убираем из потока, чтобы не мешала второй странице */
+    position: absolute;
     top: 0;
     left: 0;
   }
@@ -259,20 +263,32 @@
     box-shadow: 0 15px 30px rgba(255, 107, 157, 0.6);
   }
 
-  /* ================= ФОНОВЫЕ ЭЛЕМЕНТЫ ================= */
+  /* ================= ФОНОВЫЕ ЭЛЕМЕНТЫ (ИСПРАВЛЕНЫ) ================= */
   .heart-bg {
-    position: fixed; /* Фиксируем, чтобы не влияли на прокрутку */
-    animation: fall linear infinite;
-    opacity: 0.6;
+    position: fixed;
+    top: -50px; /* Всегда начинают падать сверху */
+    animation: fall linear forwards;
+    opacity: 0;
     pointer-events: none;
     z-index: 1;
+    will-change: transform, opacity; /* Ускоряет анимацию на телефонах */
   }
 
   @keyframes fall {
-    0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
-    10% { opacity: 0.6; }
-    90% { opacity: 0.6; }
-    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    0% { 
+      transform: translateY(0) rotate(0deg); 
+      opacity: 0; 
+    }
+    10% { 
+      opacity: 0.8; 
+    }
+    90% { 
+      opacity: 0.8; 
+    }
+    100% { 
+      transform: translateY(110vh) rotate(360deg); 
+      opacity: 0; 
+    }
   }
 
   .star {
@@ -349,7 +365,7 @@
     setTimeout(() => {
       document.getElementById('page1').classList.add('hidden');
       document.getElementById('page2').classList.add('visible');
-      window.scrollTo(0, 0); // Прокручиваем наверх при смене страницы
+      window.scrollTo(0, 0); 
     }, 400);
   }
 
@@ -397,22 +413,34 @@
     }
   }
 
-  // Фоновые сердечки и звёзды
+  // === ИСПРАВЛЕННЫЕ ПАДАЮЩИЕ СЕРДЕЧКИ ===
   const heartEmojis = ['💖', '💕', '💗', '💓', '💞', '🌸', '✨', '💝'];
+  
   function createFallingHeart() {
+    // Ограничиваем количество элементов на экране, чтобы не было зависаний
+    if (document.querySelectorAll('.heart-bg').length > 25) return;
+
     const heart = document.createElement('div');
     heart.className = 'heart-bg';
     heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
     heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.fontSize = (Math.random() * 20 + 12) + 'px';
-    heart.style.animationDuration = (Math.random() * 6 + 6) + 's';
-    heart.style.animationDelay = Math.random() * 5 + 's';
+    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+    
+    // Случайная скорость падения (от 6 до 10 секунд)
+    const duration = Math.random() * 4 + 6;
+    heart.style.animationDuration = duration + 's';
+    
     document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 14000);
+    
+    // Удаляем элемент ровно тогда, когда заканчивается его анимация
+    setTimeout(() => heart.remove(), duration * 1000);
   }
-  setInterval(createFallingHeart, 500);
 
-  for (let i = 0; i < 40; i++) {
+  // Запускаем сердечки чуть реже (раз в 800мс), чтобы не грузить телефон
+  setInterval(createFallingHeart, 800);
+
+  // Звёзды на фоне (создаются один раз)
+  for (let i = 0; i < 30; i++) {
     const star = document.createElement('div');
     star.className = 'star';
     star.style.left = Math.random() * 100 + 'vw';
