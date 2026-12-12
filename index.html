@@ -7,26 +7,25 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-   body {
+  body {
     min-height: 100vh;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
     font-family: 'Georgia', serif;
-    overflow-y: auto; /* Разрешаем вертикальную прокрутку */
-    overflow-x: hidden; /* Запрещаем горизонтальную */
+    overflow-x: hidden;
     position: relative;
+    display: flex;
+    flex-direction: column;
   }
 
   /* ================= СТРАНИЦА 1: ОТКРЫТКА ================= */
-     .page-1 {
-    position: absolute;
+  .page-1 {
+    position: relative;
+    min-height: 100vh;
     width: 100%;
-    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
     transition: opacity 0.8s ease, transform 0.8s ease;
     z-index: 10;
   }
@@ -35,6 +34,9 @@
     opacity: 0;
     transform: scale(0.9);
     pointer-events: none;
+    position: absolute; /* Убираем из потока, чтобы не мешала второй странице */
+    top: 0;
+    left: 0;
   }
 
   .card {
@@ -43,12 +45,13 @@
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 30px;
-    padding: 60px 50px;
+    padding: 40px 30px;
     max-width: 500px;
-    width: 90%;
+    width: 100%;
     text-align: center;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 100px rgba(255, 105, 180, 0.2);
     animation: cardAppear 1.5s ease-out;
+    margin: 20px 0;
   }
 
   @keyframes cardAppear {
@@ -73,7 +76,7 @@
 
   h1 {
     color: #fff;
-    font-size: 32px;
+    font-size: 28px;
     margin: 20px 0 15px;
     background: linear-gradient(45deg, #ff9a9e, #fecfef, #fbc2eb, #ff9a9e);
     background-size: 300% 300%;
@@ -91,8 +94,8 @@
 
   .page-1 p {
     color: #e0e0e0;
-    font-size: 17px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.6;
     margin: 15px 0;
     opacity: 0;
     animation: fadeInUp 1s ease forwards;
@@ -108,7 +111,7 @@
 
   .btn {
     margin-top: 30px;
-    padding: 15px 40px;
+    padding: 15px 30px;
     font-size: 18px;
     font-family: inherit;
     color: #fff;
@@ -120,8 +123,9 @@
     transition: all 0.3s ease;
     opacity: 0;
     animation: fadeInUp 1s ease 3.4s forwards;
-    text-decoration: none;
     display: inline-block;
+    width: 100%;
+    max-width: 300px;
   }
 
   .btn:hover {
@@ -131,12 +135,15 @@
 
   /* ================= СТРАНИЦА 2: СЮРПРИЗ ================= */
   .page-2 {
-    position: absolute;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
+    overflow-y: auto;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
     opacity: 0;
     transform: scale(1.1);
@@ -158,21 +165,22 @@
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 30px;
-    padding: 40px;
+    padding: 30px 20px;
     max-width: 600px;
     width: 100%;
     text-align: center;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 80px rgba(255, 182, 255, 0.3);
     position: relative;
     z-index: 10;
+    margin: 40px 0;
   }
 
   .photo-frame {
-    width: 220px;
-    height: 220px;
-    margin: 0 auto 25px;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
     border-radius: 50%;
-    padding: 6px;
+    padding: 5px;
     background: linear-gradient(45deg, #ff9a9e, #fecfef, #c44ddc, #7597de);
     background-size: 300% 300%;
     animation: borderGlow 4s ease infinite;
@@ -205,25 +213,19 @@
   }
 
   .page-2 h1 {
-    font-size: 28px;
-    margin-bottom: 20px;
-    background: linear-gradient(45deg, #ffd1e8, #ffffff, #ffd1e8);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradientMove 3s ease infinite;
+    font-size: 24px;
+    margin-bottom: 15px;
   }
 
   .page-2 p {
     color: #f0eaff;
-    font-size: 17px;
-    line-height: 1.8;
-    margin: 15px 0;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 12px 0;
   }
 
   .signature {
-    margin-top: 30px;
+    margin-top: 25px;
     font-style: italic;
     color: #ffd1e8;
     font-size: 16px;
@@ -237,8 +239,8 @@
 
   .btn-back {
     display: inline-block;
-    margin-top: 30px;
-    padding: 12px 35px;
+    margin-top: 25px;
+    padding: 12px 30px;
     font-size: 16px;
     font-family: inherit;
     color: #fff;
@@ -246,9 +248,10 @@
     border: none;
     border-radius: 50px;
     cursor: pointer;
-    text-decoration: none;
     transition: all 0.3s ease;
     box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+    width: 100%;
+    max-width: 250px;
   }
 
   .btn-back:hover {
@@ -258,10 +261,11 @@
 
   /* ================= ФОНОВЫЕ ЭЛЕМЕНТЫ ================= */
   .heart-bg {
-    position: absolute;
+    position: fixed; /* Фиксируем, чтобы не влияли на прокрутку */
     animation: fall linear infinite;
     opacity: 0.6;
     pointer-events: none;
+    z-index: 1;
   }
 
   @keyframes fall {
@@ -272,12 +276,13 @@
   }
 
   .star {
-    position: absolute;
+    position: fixed;
     width: 3px;
     height: 3px;
     background: white;
     border-radius: 50%;
     animation: twinkle 2s ease-in-out infinite;
+    z-index: 1;
   }
 
   @keyframes twinkle {
@@ -338,24 +343,25 @@
 </div>
 
 <script>
-  // Логика переключения страниц и анимация
+  // Логика переключения страниц
   function showSurprise(event) {
-    // 1. Запускаем взрыв эмодзи
     createExplosion(event.clientX, event.clientY);
-
-    // 2. Плавно переключаем страницы через небольшую задержку, чтобы анимация началась
     setTimeout(() => {
       document.getElementById('page1').classList.add('hidden');
       document.getElementById('page2').classList.add('visible');
+      window.scrollTo(0, 0); // Прокручиваем наверх при смене страницы
     }, 400);
   }
 
   function hideSurprise() {
-    document.getElementById('page1').classList.remove('hidden');
     document.getElementById('page2').classList.remove('visible');
+    document.getElementById('page1').classList.remove('hidden');
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 400);
   }
 
-  // Функция для создания взрыва искр
+  // Взрыв искр
   function createExplosion(x, y) {
     const emojis = ['💖', '💕', '✨', '🌟', '💫', '🎉', '🌈', '💝', '💥'];
     const colors = ['#ff6b9d', '#c44ddc', '#ffd1e8', '#ffffff', '#7597de'];
@@ -364,7 +370,6 @@
       const spark = document.createElement('div');
       spark.className = 'spark';
       
-      // Случайный эмодзи или цветная точка
       if (Math.random() > 0.3) {
         spark.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       } else {
@@ -376,23 +381,18 @@
       spark.style.left = x + 'px';
       spark.style.top = y + 'px';
       
-      // Разлетаемся в разные стороны
       const angle = Math.random() * Math.PI * 2;
-      const distance = Math.random() * 300 + 100; // радиус разлета
+      const distance = Math.random() * 300 + 100;
       const tx = Math.cos(angle) * distance;
       const ty = Math.sin(angle) * distance;
-      const rot = Math.random() * 720 - 360; // случайный поворот
+      const rot = Math.random() * 720 - 360;
       
       spark.style.setProperty('--tx', tx + 'px');
       spark.style.setProperty('--ty', ty + 'px');
       spark.style.setProperty('--rot', rot + 'deg');
-      
-      // Разная скорость для красоты
       spark.style.animationDuration = (Math.random() * 0.8 + 0.8) + 's';
       
       document.body.appendChild(spark);
-      
-      // Удаляем после завершения анимации
       setTimeout(() => spark.remove(), 2000);
     }
   }
