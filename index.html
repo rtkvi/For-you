@@ -8,17 +8,23 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  /* === ИСПРАВЛЕНИЕ РАМОК НА IPHONE === */
+  /* Красим сам тег html градиентом, чтобы Safari видел его в безопасных зонах */
+  html {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100%;
+  }
+
   body {
     min-height: 100vh;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-    background-color: #1a1a2e;
+    /* Убираем градиент отсюда, оставляем запасной цвет */
+    background: transparent; 
     font-family: 'Georgia', serif;
     overflow-x: hidden;
     position: relative;
     display: flex;
     flex-direction: column;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
+    /* Убираем padding, который создавал "отступы" и ломал градиент */
   }
 
   /* ================= СТРАНИЦА 1: ОТКРЫТКА ================= */
@@ -263,32 +269,22 @@
     box-shadow: 0 15px 30px rgba(255, 107, 157, 0.6);
   }
 
-  /* ================= ФОНОВЫЕ ЭЛЕМЕНТЫ (ИСПРАВЛЕНЫ) ================= */
+  /* ================= ФОНОВЫЕ ЭЛЕМЕНТЫ ================= */
   .heart-bg {
     position: fixed;
-    top: -50px; /* Всегда начинают падать сверху */
+    top: -50px;
     animation: fall linear forwards;
     opacity: 0;
     pointer-events: none;
     z-index: 1;
-    will-change: transform, opacity; /* Ускоряет анимацию на телефонах */
+    will-change: transform, opacity;
   }
 
   @keyframes fall {
-    0% { 
-      transform: translateY(0) rotate(0deg); 
-      opacity: 0; 
-    }
-    10% { 
-      opacity: 0.8; 
-    }
-    90% { 
-      opacity: 0.8; 
-    }
-    100% { 
-      transform: translateY(110vh) rotate(360deg); 
-      opacity: 0; 
-    }
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
   }
 
   .star {
@@ -413,11 +409,10 @@
     }
   }
 
-  // === ИСПРАВЛЕННЫЕ ПАДАЮЩИЕ СЕРДЕЧКИ ===
+  // Падающие сердечки
   const heartEmojis = ['💖', '💕', '💗', '💓', '💞', '🌸', '✨', '💝'];
   
   function createFallingHeart() {
-    // Ограничиваем количество элементов на экране, чтобы не было зависаний
     if (document.querySelectorAll('.heart-bg').length > 25) return;
 
     const heart = document.createElement('div');
@@ -426,20 +421,16 @@
     heart.style.left = Math.random() * 100 + 'vw';
     heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
     
-    // Случайная скорость падения (от 6 до 10 секунд)
     const duration = Math.random() * 4 + 6;
     heart.style.animationDuration = duration + 's';
     
     document.body.appendChild(heart);
-    
-    // Удаляем элемент ровно тогда, когда заканчивается его анимация
     setTimeout(() => heart.remove(), duration * 1000);
   }
 
-  // Запускаем сердечки чуть реже (раз в 800мс), чтобы не грузить телефон
   setInterval(createFallingHeart, 800);
 
-  // Звёзды на фоне (создаются один раз)
+  // Звёзды
   for (let i = 0; i < 30; i++) {
     const star = document.createElement('div');
     star.className = 'star';
