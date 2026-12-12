@@ -8,7 +8,7 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* === ГЛОБАЛЬНЫЙ ФОН (СТРАНИЦА 1) === */
+  /* === ГЛОБАЛЬНЫЙ ФОН === */
   html {
     background-color: #1a1a2e;
     min-height: 100%;
@@ -24,7 +24,7 @@
     background-color: #0f3460;
   }
 
-  /* Слой с градиентом для первой страницы */
+  /* Этот слой будет всегда на фоне, независимо от страницы */
   body::before {
     content: '';
     position: fixed;
@@ -165,8 +165,8 @@
     justify-content: center;
     align-items: flex-start;
     
-    /* Сплошной цвет для безопасных зон iPhone (верх градиента) */
-    background-color: #2b1055; 
+    /* Убрали градиент, оставили прозрачность, чтобы был виден общий фон */
+    background: transparent; 
     
     opacity: 0;
     transform: scale(1.1);
@@ -174,19 +174,6 @@
     transition: opacity 0.8s ease, transform 0.8s ease;
     z-index: 5;
     padding: 20px;
-  }
-
-  /* Градиентный слой для второй страницы, перекрывающий безопасные зоны */
-  .page-2::before {
-    content: '';
-    position: fixed;
-    top: -10%;
-    left: 0;
-    width: 100%;
-    height: 120vh;
-    background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
-    z-index: -1;
-    pointer-events: none;
   }
 
   .page-2.visible {
@@ -197,7 +184,8 @@
   }
 
   .surprise-card {
-    background: rgba(255, 255, 255, 0.1);
+    /* Добавили более плотный фон, чтобы текст читался на общем фоне */
+    background: rgba(43, 16, 85, 0.85); 
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 30px;
@@ -384,6 +372,17 @@
   // Логика переключения страниц
   function showSurprise(event) {
     createExplosion(event.clientX, event.clientY);
+    
+    // Меняем общий фон на фиолетовый (как было на второй странице)
+    document.body.style.backgroundColor = "#2b1055";
+    document.body.style.setProperty('--bg-gradient', 'linear-gradient(135deg, #2b1055 0%, #7597de 100%)');
+    // Чтобы градиент реально поменялся, перезапишем псевдоэлемент
+    document.body.style.setProperty('background-image', 'none'); 
+    
+    // Просто меняем цвет html, чтобы iPhone закрасил зоны
+    document.documentElement.style.backgroundColor = "#2b1055";
+    // А сам фон body::before перекрасим через класс (сделаем ниже)
+
     setTimeout(() => {
       document.getElementById('page1').classList.add('hidden');
       document.getElementById('page2').classList.add('visible');
@@ -392,6 +391,9 @@
   }
 
   function hideSurprise() {
+    // Возвращаем цвета первой страницы
+    document.documentElement.style.backgroundColor = "#1a1a2e";
+    
     document.getElementById('page2').classList.remove('visible');
     document.getElementById('page1').classList.remove('hidden');
     setTimeout(() => {
