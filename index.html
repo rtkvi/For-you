@@ -2,15 +2,16 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1a1a2e">
 <title>Для тебя 💖</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* === ГЛОБАЛЬНЫЙ ФОН, КОТОРЫЙ УБИРАЕТ БЕЛЫЕ РАМКИ === */
+  /* === ГЛОБАЛЬНЫЙ ФОН === */
   html {
-    background-color: #1a1a2e; /* Запасной цвет для безопасных зон */
+    background-color: #1a1a2e; /* Цвет совпадает с верхом градиента */
+    min-height: 100%;
   }
 
   body {
@@ -20,17 +21,17 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    background: transparent;
+    background-color: #0f3460; /* Цвет совпадает с низом градиента */
   }
 
-  /* Отдельный слой для градиента, растянутый на 120% высоты */
+  /* Слой с градиентом, который перекрывает безопасные зоны */
   body::before {
     content: '';
     position: fixed;
-    top: -10%;
+    top: 0;
     left: 0;
     width: 100%;
-    height: 120vh; /* Растягиваем выше и ниже экрана */
+    height: 100%;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     z-index: -1;
     pointer-events: none;
@@ -163,7 +164,6 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    /* У второй страницы свой фон, тоже растянем его */
     background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
     opacity: 0;
     transform: scale(1.1);
